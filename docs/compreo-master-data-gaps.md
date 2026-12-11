@@ -31,3 +31,15 @@ The Customer and Item definitions used for the comparison are in [Customer](../e
 - Native invoice-date Payment Terms Templates support exact matches to source code and credit days. Advance, LC, PDC and bill-of-lading terms need additional configuration and owner validation. Credit limits use the company-specific child table.
 - Shared customer mailboxes and shared or placeholder phone numbers should not identify an individual. Keep source party numbers as the join key. Personal employee email addresses are ineligible for invitations until replaced with verified work addresses.
 - Source standard/sale prices, alternate UOM factors, stock balances, PRT details and plant-specific pricing require dedicated reconciliation before operational posting. Historical vouchers and opening stock are separate cutover work.
+
+## Company and plant ownership
+
+| Compreo company code | Source company | ERPNext operating company |
+| --- | --- | --- |
+| 1000 | Nova Agri Tech Ltd | Existing production record named Nova Agri Tech Limited |
+| 2000 | NOVA AGRI SCIENCES PVT LTD | Nova Agri Sciences Private Limited |
+| 3000 | NOVA AGRI SEEDS INDIA PVT LTD | Nova Agri Seeds (India) Private Limited |
+
+The Compreo Company master lists three distinct codes. Nova’s [annual report](https://novaagri.in/wp-content/uploads/2024/08/Nova_Agritech_Annual_Report_2023-24.pdf#page=54) identifies Sciences and Seeds as separate subsidiaries. Use a transaction Company for each legal entity. Model its plants with company-owned warehouses and cost centers. Employee branches serve the HR use case. Validate each company’s GST registrations, accounting defaults, permissions and stock ownership before posting.
+
+The initial Agri Tech import used company 1000. Before importing 2000 or 3000, reconcile customers and items by source company plus legacy ID. ERPNext shares these masters across the site, while transactions, credit limits and warehouse balances can carry a company. Distinguish genuinely shared records from unrelated records with the same code. Review the users assigned only to the other companies when those companies are onboarded.
