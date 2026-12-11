@@ -7,13 +7,13 @@ app_color = "#e74c3c"
 app_email = "hello@frappe.io"
 app_license = "GNU General Public License (v3)"
 source_link = "https://github.com/frappe/erpnext"
-app_logo_url = "/assets/erpnext/images/erpnext-logo.svg"
+app_logo_url = "/assets/erpnext/images/nova/nova-mark.png"
 app_home = "/desk/home"
 
 add_to_apps_screen = [
 	{
 		"name": app_name,
-		"logo": "/assets/erpnext/images/erpnext-logo.svg",
+		"logo": "/assets/erpnext/images/nova/nova-mark.png",
 		"title": app_title,
 		"route": app_home,
 		"setup_wizard_text": "Let's give your business a home.",
@@ -103,11 +103,17 @@ welcome_email = "erpnext.setup.utils.welcome_email"
 setup_wizard_requires = "assets/erpnext/js/setup_wizard.js"
 setup_wizard_stages = "erpnext.setup.setup_wizard.setup_wizard.get_setup_stages"
 
-after_install = "erpnext.setup.install.after_install"
+after_install = [
+	"erpnext.setup.install.after_install",
+	"erpnext.setup.nova_branding.apply_nova_branding",
+]
 
 after_app_install = "erpnext.setup.install.after_app_install"
 after_app_uninstall = "erpnext.setup.install.after_app_uninstall"
-after_migrate = "erpnext.setup.doctype.territory.territory.restrict_customer_territory_permissions"
+after_migrate = [
+	"erpnext.setup.doctype.territory.territory.restrict_customer_territory_permissions",
+	"erpnext.setup.nova_branding.apply_nova_branding",
+]
 
 # patches that must stop the migration when they fail, even with `bench migrate --skip-failing`
 never_skip_patches = ["erpnext.patches.v16_0.update_serial_batch_entries"]
@@ -155,8 +161,8 @@ calendars = ["Task", "Work Order", "Sales Order", "Holiday List", "ToDo"]
 website_generators = ["BOM", "Sales Partner"]
 
 website_context = {
-	"favicon": "/assets/erpnext/images/erpnext-favicon.svg",
-	"splash_image": "/assets/erpnext/images/erpnext-logo.svg",
+	"favicon": "/assets/erpnext/images/nova/nova-favicon.png",
+	"splash_image": "/assets/erpnext/images/nova/nova-mark.png",
 }
 
 # nosemgrep
@@ -607,7 +613,7 @@ scheduler_events = {
 	],
 }
 
-email_brand_image = "assets/erpnext/images/erpnext-logo.jpg"
+email_brand_image = "assets/erpnext/images/nova/nova-logo.png"
 
 default_mail_footer = """
 	<span>
